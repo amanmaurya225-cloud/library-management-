@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Return Book</h1>
+
+<table>
+    <tr>
+        <th>Issue ID</th>
+        <th>Book</th>
+        <th>Member</th>
+        <th>Issue Date</th>
+        <th>Due Date</th>
+        <th>Action</th>
+    </tr>
+    {% for record in pending %}
+    <tr>
+        <td>{{ record[0] }}</td>
+        <td>{{ record[1] }}</td>
+        <td>{{ record[2] }}</td>
+        <td>{{ record[3] }}</td>
+        <td>{{ record[4] }}</td>
+        <td>
+            <form method="POST" style="display:inline">
+                <input type="hidden" name="issue_id" value="{{ record[0] }}">
+                <button type="submit" class="btn-small">Return</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

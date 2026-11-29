@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+    <h1>Members</h1>
+    <a href="{{ url_for('add_member') }}" class="btn">+ Add Member</a>
+</div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Join Date</th>
+        <th>Fine (₹)</th>
+        <th>Actions</th>
+    </tr>
+    {% for member in members %}
+    <tr>
+        <td>{{ member[0] }}</td>
+        <td>{{ member[1] }}</td>
+        <td>{{ member[2] }}</td>
+        <td>{{ member[3] }}</td>
+        <td>{{ member[4] }}</td>
+        <td>{{ member[5] }}</td>
+        <td>
+            {% if member[6] > 0 %}
+                <span style="color: #e74c3c; font-weight: bold;">₹{{ member[6] }}</span>
+            {% else %}
+                ₹0
+            {% endif %}
+        </td>
+        <td>
+            {% if member[6] > 0 %}
+            <a href="{{ url_for('clear_fine', member_id=member[0]) }}"
+               class="btn-small"
+               style="background:#27ae60;"
+               onclick="return confirm('Clear fine of ₹{{ member[6] }} for {{ member[1] }}?')">
+               Clear Fine
+            </a>
+            {% endif %}
+            <a href="{{ url_for('delete_member', member_id=member[0]) }}"
+               class="btn-small btn-danger"
+               onclick="return confirm('Delete this member?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

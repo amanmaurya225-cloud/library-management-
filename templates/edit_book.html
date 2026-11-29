@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Edit Book</h1>
+<form method="POST" class="form-box">
+    <label>Title</label>
+    <input type="text" name="title" value="{{ book[1] }}" required>
+
+    <label>Author</label>
+    <input type="text" name="author" value="{{ book[2] }}" required>
+
+    <label>Genre</label>
+    <input type="text" name="genre" value="{{ book[3] }}">
+
+    <label>ISBN</label>
+    <input type="text" name="isbn" value="{{ book[4] }}">
+
+    <label>Total Copies</label>
+    <input type="number" name="copies" value="{{ book[5] }}" min="1" required>
+
+    <button type="submit">Update Book</button>
+</form>
+{% endblock %}

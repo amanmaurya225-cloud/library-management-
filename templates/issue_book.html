@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Issue Book</h1>
+
+<form method="POST" class="form-box">
+    <label>Select Book</label>
+    <select name="book_id" required>
+        {% for book in books %}
+        <option value="{{ book[0] }}">{{ book[1] }} (Available: {{ book[2] }})</option>
+        {% endfor %}
+    </select>
+
+    <label>Select Member</label>
+    <select name="member_id" required>
+        {% for member in members %}
+        <option value="{{ member[0] }}">{{ member[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Issue Duration (days)</label>
+    <input type="number" name="days" value="14" min="1" required>
+
+    <button type="submit">Issue Book</button>
+</form>
+
+<h2>Currently Issued Books</h2>
+<table>
+    <tr>
+        <th>Issue ID</th>
+        <th>Book</th>
+        <th>Member</th>
+        <th>Issue Date</th>
+        <th>Due Date</th>
+        <th>Status</th>
+    </tr>
+    {% for record in issued_books %}
+    <tr>
+        <td>{{ record[0] }}</td>
+        <td>{{ record[1] }}</td>
+        <td>{{ record[2] }}</td>
+        <td>{{ record[3] }}</td>
+        <td>{{ record[4] }}</td>
+        <td>{{ record[5] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
