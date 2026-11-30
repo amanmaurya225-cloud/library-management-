@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Member Portal{% endblock %} | Library</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin: 0;
+           background: #f4f6f8; color: #333; }
+    nav { background: #1f3a5f; padding: 14px 24px; display: flex;
+          gap: 20px; align-items: center; }
+    nav a { color: #fff; text-decoration: none; }
+    nav .brand { color: #fff; font-weight: bold; margin-right: auto; }
+    main { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+    h1, h2 { color: #1f3a5f; }
+    h2 { margin-top: 30px; }
+    .cards { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+    .card { background: #fff; border-left: 5px solid #2a9d8f; padding: 18px;
+            border-radius: 6px; min-width: 170px; flex: 1;
+            box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    .card .num { font-size: 28px; font-weight: bold; }
+    .card.warn { border-color: #e9a23b; }
+    .card.danger { border-color: #d62828; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th { background: #2a9d8f; color: #fff; text-align: left; padding: 10px; }
+    td { padding: 10px; border-bottom: 1px solid #e5e5e5; }
+    .badge { padding: 3px 10px; border-radius: 12px; color: #fff;
+             font-size: 13px; }
+    .badge.issued { background: #2a9d8f; }
+    .badge.overdue { background: #d62828; }
+    .badge.returned { background: #6c757d; }
+    .flash { background: #fff3cd; padding: 10px 14px; border-radius: 6px;
+             margin-bottom: 16px; }
+    .box { background: #fff; padding: 24px; border-radius: 8px;
+           max-width: 380px; margin: 60px auto;
+           box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    input { width: 100%; padding: 10px; margin: 6px 0 14px;
+            box-sizing: border-box; border: 1px solid #ccc;
+            border-radius: 4px; }
+    .box input { width: 100%; }
+    .search input { width: 400px; }
+    button { background: #1f3a5f; color: #fff; border: 0; padding: 10px 18px;
+             border-radius: 4px; cursor: pointer; }
+    .note { color: #555; font-size: 14px; margin-top: 16px; }
+    .warning-text { color: #d62828; font-weight: bold; }
+  </style>
+</head>
+<body>
+{% if session.member_id %}
+<nav>
+  <span class="brand">Library Member Portal</span>
+  <a href="{{ url_for('dashboard') }}">Dashboard</a>
+  <a href="{{ url_for('my_books') }}">My Books</a>
+  <a href="{{ url_for('books') }}">Available Books</a>
+  <a href="{{ url_for('logout') }}">Logout</a>
+</nav>
+{% endif %}
+<main>
+  {% for msg in get_flashed_messages() %}
+    <div class="flash">{{ msg }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

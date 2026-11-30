@@ -1,0 +1,28 @@
+{% if loans %}
+<table>
+  <tr>
+    <th>Book</th><th>Author</th><th>Issued</th><th>Due</th>
+    <th>Returned</th><th>Status</th><th>Fine</th>
+  </tr>
+  {% for l in loans %}
+  <tr>
+    <td>{{ l.title }}</td>
+    <td>{{ l.author }}</td>
+    <td>{{ l.issue_date }}</td>
+    <td>{{ l.due_date }}</td>
+    <td>{{ l.return_date or '—' }}</td>
+    <td><span class="badge {{ l.state|lower }}">{{ l.state }}</span></td>
+    <td>
+      {% if l.amount_due > 0 %}
+        ₹{{ "%.2f"|format(l.amount_due) }}
+        {% if l.state == 'Overdue' %}(accruing){% else %}due{% endif %}
+      {% else %}
+        ₹0.00
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No books found.</p>
+{% endif %}

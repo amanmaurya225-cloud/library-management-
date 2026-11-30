@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}My Books{% endblock %}
+{% block content %}
+<h1>My Books</h1>
+
+<h2>Currently issued</h2>
+{% with loans = active_loans %}{% include "loans_table.html" %}{% endwith %}
+
+<h2>History</h2>
+{% with loans = past_loans %}{% include "loans_table.html" %}{% endwith %}
+
+<p class="note">Fine rule: ₹5 per day after the due date. Pay at the library desk; staff will clear the fine.</p>
+{% endblock %}

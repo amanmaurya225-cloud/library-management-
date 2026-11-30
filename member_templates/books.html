@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block title %}Available Books{% endblock %}
+{% block content %}
+<h1>Available Books</h1>
+
+<form method="get" action="{{ url_for('books') }}" class="search">
+  <input type="text" name="q" value="{{ search }}"
+         placeholder="Search by title, author or genre">
+  <button type="submit">Search</button>
+</form>
+
+<table>
+  <tr>
+    <th>Title</th><th>Author</th><th>Genre</th>
+    <th>ISBN</th><th>Copies available</th>
+  </tr>
+  {% for b in books %}
+  <tr>
+    <td>{{ b.title }}</td>
+    <td>{{ b.author }}</td>
+    <td>{{ b.genre or '—' }}</td>
+    <td>{{ b.isbn or '—' }}</td>
+    <td>{{ b.available_copies }} of {{ b.total_copies }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5">No available books match your search.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

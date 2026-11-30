@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ member_name }}</h1>
+
+<div class="cards">
+  <div class="card">
+    <div class="num">{{ active_count }}</div>
+    <div>Books currently issued</div>
+  </div>
+  <div class="card warn">
+    <div class="num">{{ overdue_count }}</div>
+    <div>Overdue books</div>
+  </div>
+  <div class="card">
+    <div class="num">{{ returned_count }}</div>
+    <div>Books returned</div>
+  </div>
+  <div class="card danger">
+    <div class="num">₹{{ "%.2f"|format(total_due) }}</div>
+    <div>Total fine to pay</div>
+  </div>
+  <div class="card">
+    <div class="num">{{ available_count }}</div>
+    <div>Titles available now</div>
+  </div>
+</div>
+
+{% if overdue_count > 0 %}
+  <p class="warning-text">You have {{ overdue_count }} overdue book(s). Please return them to avoid higher fines.</p>
+{% endif %}
+
+<h2>Currently issued</h2>
+{% with loans = active_loans %}{% include "loans_table.html" %}{% endwith %}
+
+<p class="note">Fine rule: ₹5 per day after the due date. Pay at the library desk; staff will clear the fine.</p>
+{% endblock %}

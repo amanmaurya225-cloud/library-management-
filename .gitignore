@@ -4,4 +4,5 @@ __pycache__/
 .vscode/
 
 create_ppt.py
-.png
+.pngcloudflared.exe
+cloudflared.exe
